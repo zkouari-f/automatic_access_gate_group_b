@@ -16,10 +16,7 @@ def main():
     try:
         while True:
             try:
-                detected = gate.is_person_detected()
-
-                print(f"PIR DETECTED: {detected}")
-
+                #########################################
                 gate.update_gate()
                 gate.close_gate_override()
 
@@ -27,6 +24,7 @@ def main():
                     f"Gate Open: {gate.gate_open}, "
                     f"Angle: {gate.gate_angle}"
                 )
+                #########################################
 
             except AutomaticAccessGateError as e:
                 print(f"[FAULT] {e}")
@@ -41,4 +39,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main(
+    main()
