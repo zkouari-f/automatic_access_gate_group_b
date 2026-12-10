@@ -15,15 +15,12 @@ class AutomaticAccessGate:
     def __init__(self):
         GPIO.setmode(GPIO.BOARD)
 
-        # PIR sensor
         GPIO.setup(self.PIR_OUT, GPIO.IN)
 
-        # Servo
         GPIO.setup(self.SERVO_A_PIN, GPIO.OUT)
         self.pwm = GPIO.PWM(self.SERVO_A_PIN, 50)
         self.pwm.start(5.0)
 
-        # Pushbutton
         GPIO.setup(
             self.BUTTON_PIN,
             GPIO.IN,
