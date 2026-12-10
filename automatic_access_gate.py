@@ -65,8 +65,13 @@ class AutomaticAccessGate:
         else:
             self.set_gate_angle(0.0)
 
-    def close_gate_override(self) -> None:
-        if GPIO.input(self.BUTTON_PIN) == GPIO.HIGH:
+
+    def close_gate_override(self):
+        value = GPIO.input(self.BUTTON_PIN)
+        print("BUTTON =", value)
+
+        if value == GPIO.HIGH:
+            print("BUTTON PRESSED")
             self.set_gate_angle(0.0)
 
     def cleanup(self) -> None:

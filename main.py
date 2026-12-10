@@ -27,7 +27,7 @@ def main():
             except AutomaticAccessGateError as e:
                 print(f"[FAULT] {e}")
 
-            time.sleep(0.3)
+            time.sleep(0.5)
 
     except KeyboardInterrupt:
         print("\nShutting down AutomaticAccessGate...")
